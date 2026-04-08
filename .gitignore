@@ -1,0 +1,21 @@
+# Python 虚拟环境
+dlys/
+
+# Node modules
+node_modules/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Build
+dist/
+build/
+
+# 临时文件
+*.tmp
+*.log

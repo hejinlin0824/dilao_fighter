@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>地牢勇士</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="game-wrapper">
+        <canvas id="game-canvas"></canvas>
+        <div id="start-screen" class="overlay">
+            <div class="menu-box">
+                <h1 class="title">地牢勇士</h1>
+                <p class="subtitle">Dungeon Fighter</p>
+                <button id="btn-start" class="menu-btn">开始游戏</button>
+            </div>
+        </div>
+        <div id="customize-screen" class="overlay hidden">
+            <div class="menu-box customize-box">
+                <h2>创建角色</h2>
+                <canvas id="customize-preview" width="144" height="144"></canvas>
+                <div class="opt-group"><label>发型</label><div id="opt-hairStyle" class="opt-row"></div></div>
+                <div class="opt-group"><label>发色</label><div id="opt-hairColor" class="opt-row"></div></div>
+                <div class="opt-group"><label>肤色</label><div id="opt-skinColor" class="opt-row"></div></div>
+                <div class="opt-group"><label>衣服</label><div id="opt-shirtColor" class="opt-row"></div></div>
+                <div class="btn-row">
+                    <button id="btn-back-menu" class="menu-btn small">返回</button>
+                    <button id="btn-customize-ok" class="menu-btn small primary">确认</button>
+                </div>
+            </div>
+        </div>
+        <div id="gameover-screen" class="overlay hidden">
+            <div class="menu-box">
+                <h2 class="death-title">你死了</h2>
+                <button id="btn-retry" class="menu-btn">返回大厅</button>
+            </div>
+        </div>
+        <div id="inventory-panel" class="panel hidden"><div class="panel-inner"><div class="panel-content" id="panel-body"></div></div></div>
+        <div id="quest-panel" class="panel hidden"><div class="panel-inner"><div class="panel-content" id="panel-body2"></div></div></div>
+        <div id="shop-panel" class="panel hidden"><div class="panel-inner"><div class="panel-content" id="panel-body3"></div></div></div>
+    </div>
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

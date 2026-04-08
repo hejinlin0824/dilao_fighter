@@ -1,0 +1,138 @@
+/* 引入一款适合东方暗黑魔幻风格的开源字体 (可选，这里用系统字体做降级) */
+@import url('https://fonts.googleapis.com/css2?family=ZCOOL+QingKe+HuangYou&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body { 
+    /* 采用幽暗的深墨色渐变背景 */
+    background: radial-gradient(circle at center, #1a181b 0%, #0c0b0a 100%); 
+    overflow: hidden; 
+    font-family: 'ZCOOL QingKe HuangYou', 'Courier New', monospace; /* 优先使用带有厚重感的字体 */
+    color: #d1c9b8; 
+}
+
+#game-wrapper { width: 100vw; height: 100vh; position: relative; }
+#game-canvas { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
+
+.hidden { display: none !important; }
+
+/* 遮罩层增加模糊效果，提升空间感 */
+.overlay { 
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; 
+    background: rgba(8, 7, 7, 0.85); 
+    backdrop-filter: blur(4px);
+    z-index: 10; 
+}
+
+/* 菜单框：增加暗金边框与内发光，模拟古代卷轴或青铜器的质感 */
+.menu-box { 
+    text-align: center; padding: 50px 70px; 
+    border: 2px solid #8c734b; 
+    background: linear-gradient(180deg, rgba(26,24,27,0.95) 0%, rgba(12,11,10,0.95) 100%);
+    box-shadow: 0 0 20px rgba(0,0,0,0.8), inset 0 0 15px rgba(140, 115, 75, 0.2);
+    border-radius: 4px;
+}
+
+/* 标题：强化视觉冲击力，暗金色+血色阴影 */
+.title { 
+    font-size: 56px; color: #d4af37; 
+    text-shadow: 3px 3px 0 #5c1111, 0 0 15px rgba(212,175,55,0.4); 
+    letter-spacing: 10px; margin-bottom: 8px; 
+    font-weight: normal;
+}
+.subtitle { color: #8c734b; font-size: 18px; letter-spacing: 6px; margin-bottom: 40px; opacity: 0.8; }
+
+.death-title { font-size: 48px; color: #8a1c1c; text-shadow: 2px 2px 0 #000, 0 0 20px rgba(138,28,28,0.6); margin-bottom: 30px; letter-spacing: 8px; }
+
+/* 按钮：增加按下时的物理反馈和微光渐变 */
+.menu-btn { 
+    font-family: inherit; font-size: 20px; padding: 12px 48px; 
+    background: rgba(140, 115, 75, 0.1); color: #d4af37; 
+    border: 1px solid #8c734b; 
+    cursor: pointer; letter-spacing: 4px; 
+    transition: all 0.2s ease; 
+    position: relative;
+    overflow: hidden;
+}
+.menu-btn:hover { 
+    background: rgba(212, 175, 55, 0.2); 
+    color: #fff; 
+    border-color: #d4af37;
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+    transform: translateY(-2px);
+}
+.menu-btn:active { transform: translateY(1px); box-shadow: none; }
+
+.menu-btn.small { font-size: 16px; padding: 8px 28px; }
+.menu-btn.primary { background: #5c1111; color: #e8dcc5; border-color: #8a1c1c; }
+.menu-btn.primary:hover { background: #8a1c1c; border-color: #ff3333; box-shadow: 0 0 15px rgba(138,28,28,0.5); }
+
+.customize-box { padding: 30px 40px; }
+.customize-box h2 { color: #d4af37; margin-bottom: 16px; font-size: 24px; letter-spacing: 2px; border-bottom: 1px solid #3a3022; padding-bottom: 8px; }
+
+/* 预览框：加上粗糙的包裹感 */
+#customize-preview { display: block; margin: 0 auto 20px; border: 2px solid #3a3022; background: #080707; image-rendering: pixelated; box-shadow: inset 0 0 10px #000; }
+
+.opt-group { margin-bottom: 12px; text-align: left; }
+.opt-group label { display: block; color: #8c734b; font-size: 14px; margin-bottom: 6px; }
+.opt-row { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.opt-btn { 
+    font-family: inherit; font-size: 14px; padding: 6px 12px; 
+    background: #110f0e; color: #888; border: 1px solid #3a3022; cursor: pointer; transition: all 0.15s;
+}
+.opt-btn:hover { border-color: #8c734b; color: #d1c9b8; }
+.opt-btn.active { border-color: #d4af37; color: #d4af37; background: rgba(212, 175, 55, 0.1); }
+
+.btn-row { display: flex; gap: 16px; justify-content: center; margin-top: 24px; }
+
+/* 面板：半透明黑金质感 */
+.panel { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 20; }
+.panel-inner { 
+    border: 2px solid #8c734b; 
+    background: rgba(12, 11, 10, 0.95); 
+    padding: 24px; min-width: 340px; max-width: 450px; max-height: 75vh; overflow-y: auto;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.9);
+    backdrop-filter: blur(2px);
+}
+.panel-content h3 { color: #d4af37; font-size: 18px; margin-bottom: 16px; border-bottom: 1px solid #3a3022; padding-bottom: 8px; letter-spacing: 2px; }
+
+.empty-hint { color: #555; font-size: 14px; text-align: center; padding: 30px 0; font-style: italic; }
+
+.inv-grid { display: flex; flex-direction: column; gap: 10px; }
+.inv-item, .quest-item, .shop-item { 
+    background: #151312; border: 1px solid #2a2318; padding: 10px 12px; 
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px; 
+    transition: border-color 0.2s;
+}
+.inv-item:hover, .shop-item:hover { border-color: #5a4b31; }
+.inv-item.equipped { border-color: #d4af37; background: rgba(212,175,55,0.05); }
+
+.inv-name, .quest-name, .shop-name { font-weight: normal; font-size: 16px; flex: 1; color: #e8dcc5; }
+.inv-desc, .quest-desc, .shop-desc { color: #7a7062; font-size: 13px; width: 100%; line-height: 1.4; }
+.inv-stat, .shop-stat { color: #438753; font-size: 13px; }
+
+.equip-info { margin-top: 12px; color: #d4af37; font-size: 13px; border-top: 1px dashed #3a3022; padding-top: 10px; }
+
+.quest-item.active { border-color: #8c734b; }
+.quest-item.completed { border-color: #438753; }
+.quest-progress { color: #8c734b; font-size: 14px; }
+.quest-reward { color: #d4af37; font-size: 13px; margin-top: 6px; }
+
+.shop-gold { color: #d4af37; font-size: 16px; margin-bottom: 16px; text-align: right; }
+.shop-price { color: #d4af37; font-size: 15px; }
+
+.panel-btn { font-family: inherit; font-size: 13px; padding: 6px 12px; background: #110f0e; color: #888; border: 1px solid #3a3022; cursor: pointer; transition: all 0.2s; }
+.panel-btn:hover { background: #2a2318; border-color: #d4af37; color: #d4af37; }
+.panel-btn.disabled { opacity: 0.3; cursor: not-allowed; }
+.panel-btn.disabled:hover { background: #110f0e; border-color: #3a3022; color: #888; }
+.panel-btn.btn-drop { color: #8a1c1c; border-color: #5c1111; }
+.panel-btn.btn-drop:hover { background: #5c1111; color: #e8dcc5; border-color: #8a1c1c; }
+.panel-btn.btn-claim { background: #1f3d26; color: #85c296; border-color: #2b5435; }
+.panel-btn.btn-claim:hover { background: #2b5435; color: #fff; border-color: #438753; }
+
+/* 滚动条美化 */
+.panel-inner::-webkit-scrollbar { width: 4px; }
+.panel-inner::-webkit-scrollbar-track { background: #0c0b0a; }
+.panel-inner::-webkit-scrollbar-thumb { background: #3a3022; border-radius: 2px; }
+.panel-inner::-webkit-scrollbar-thumb:hover { background: #8c734b; }
